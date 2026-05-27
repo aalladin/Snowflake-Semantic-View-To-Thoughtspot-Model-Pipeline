@@ -1,0 +1,85 @@
+guid: null
+table:
+  name: FACT_MACHINE_DOWNTIME_IOT_MFG
+  db: ONETEAM
+  schema: IOT_MANUFACTURING
+  db_table: FACT_MACHINE_DOWNTIME
+  connection:
+    name: Snowflake_I0T
+  columns:
+  - name: DOWNTIME_ID
+    db_column_name: DOWNTIME_ID
+    properties:
+      column_type: MEASURE
+      aggregation: COUNT
+    db_column_properties:
+      data_type: INT64
+  - name: MACHINE_ID
+    db_column_name: MACHINE_ID
+    properties:
+      column_type: ATTRIBUTE
+    db_column_properties:
+      data_type: VARCHAR
+  - name: PLANT_ID
+    db_column_name: PLANT_ID
+    properties:
+      column_type: ATTRIBUTE
+    db_column_properties:
+      data_type: VARCHAR
+  - name: ERROR_CODE
+    db_column_name: ERROR_CODE
+    properties:
+      column_type: ATTRIBUTE
+    db_column_properties:
+      data_type: VARCHAR
+  - name: SHIFT_ID
+    db_column_name: SHIFT_ID
+    properties:
+      column_type: ATTRIBUTE
+    db_column_properties:
+      data_type: VARCHAR
+  - name: START_TIMESTAMP
+    db_column_name: START_TIMESTAMP
+    properties:
+      column_type: ATTRIBUTE
+    db_column_properties:
+      data_type: DATE_TIME
+  - name: END_TIMESTAMP
+    db_column_name: END_TIMESTAMP
+    properties:
+      column_type: ATTRIBUTE
+    db_column_properties:
+      data_type: DATE_TIME
+  - name: DURATION_MINUTES
+    db_column_name: DURATION_MINUTES
+    properties:
+      column_type: MEASURE
+      aggregation: SUM
+    db_column_properties:
+      data_type: DOUBLE
+  - name: DOWNTIME_TYPE
+    db_column_name: DOWNTIME_TYPE
+    properties:
+      column_type: ATTRIBUTE
+    db_column_properties:
+      data_type: VARCHAR
+  - name: ROOT_CAUSE
+    db_column_name: ROOT_CAUSE
+    properties:
+      column_type: ATTRIBUTE
+    db_column_properties:
+      data_type: VARCHAR
+  - name: PRODUCTION_IMPACT_UNITS
+    db_column_name: PRODUCTION_IMPACT_UNITS
+    properties:
+      column_type: MEASURE
+      aggregation: SUM
+    db_column_properties:
+      data_type: INT64
+  - name: COST_IMPACT_USD
+    db_column_name: COST_IMPACT_USD
+    properties:
+      column_type: MEASURE
+      aggregation: SUM
+    db_column_properties:
+      data_type: DOUBLE

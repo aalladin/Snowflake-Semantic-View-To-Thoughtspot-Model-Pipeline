@@ -1,0 +1,54 @@
+guid: null
+table:
+  name: DIM_SHIFTS_IOT_MFG
+  db: ONETEAM
+  schema: IOT_MANUFACTURING
+  db_table: DIM_SHIFTS
+  connection:
+    name: Snowflake_I0T
+  columns:
+  - name: SHIFT_ID
+    db_column_name: SHIFT_ID
+    properties:
+      column_type: ATTRIBUTE
+    db_column_properties:
+      data_type: VARCHAR
+  - name: SHIFT_NAME
+    db_column_name: SHIFT_NAME
+    properties:
+      column_type: ATTRIBUTE
+    db_column_properties:
+      data_type: VARCHAR
+  - name: START_HOUR
+    db_column_name: START_HOUR
+    properties:
+      column_type: MEASURE
+      aggregation: SUM
+    db_column_properties:
+      data_type: INT64
+  - name: END_HOUR
+    db_column_name: END_HOUR
+    properties:
+      column_type: MEASURE
+      aggregation: SUM
+    db_column_properties:
+      data_type: INT64
+  - name: SHIFT_SUPERVISOR
+    db_column_name: SHIFT_SUPERVISOR
+    properties:
+      column_type: ATTRIBUTE
+    db_column_properties:
+      data_type: VARCHAR
+  - name: CREW_SIZE
+    db_column_name: CREW_SIZE
+    properties:
+      column_type: MEASURE
+      aggregation: SUM
+    db_column_properties:
+      data_type: INT64
+  - name: IS_OVERNIGHT
+    db_column_name: IS_OVERNIGHT
+    properties:
+      column_type: ATTRIBUTE
+    db_column_properties:
+      data_type: BOOL

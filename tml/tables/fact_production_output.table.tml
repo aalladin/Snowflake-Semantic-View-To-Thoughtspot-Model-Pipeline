@@ -1,0 +1,102 @@
+guid: null
+table:
+  name: FACT_PRODUCTION_OUTPUT_IOT_MFG
+  db: ONETEAM
+  schema: IOT_MANUFACTURING
+  db_table: FACT_PRODUCTION_OUTPUT
+  connection:
+    name: Snowflake_I0T
+  columns:
+  - name: PRODUCTION_ID
+    db_column_name: PRODUCTION_ID
+    properties:
+      column_type: MEASURE
+      aggregation: COUNT
+    db_column_properties:
+      data_type: INT64
+  - name: PRODUCTION_DATE
+    db_column_name: PRODUCTION_DATE
+    properties:
+      column_type: ATTRIBUTE
+    db_column_properties:
+      data_type: DATE
+  - name: DATE_KEY
+    db_column_name: DATE_KEY
+    properties:
+      column_type: ATTRIBUTE
+    db_column_properties:
+      data_type: INT64
+  - name: SHIFT_ID
+    db_column_name: SHIFT_ID
+    properties:
+      column_type: ATTRIBUTE
+    db_column_properties:
+      data_type: VARCHAR
+  - name: MACHINE_ID
+    db_column_name: MACHINE_ID
+    properties:
+      column_type: ATTRIBUTE
+    db_column_properties:
+      data_type: VARCHAR
+  - name: PLANT_ID
+    db_column_name: PLANT_ID
+    properties:
+      column_type: ATTRIBUTE
+    db_column_properties:
+      data_type: VARCHAR
+  - name: UNITS_PRODUCED
+    db_column_name: UNITS_PRODUCED
+    properties:
+      column_type: MEASURE
+      aggregation: SUM
+    db_column_properties:
+      data_type: INT64
+  - name: UNITS_DEFECTIVE
+    db_column_name: UNITS_DEFECTIVE
+    properties:
+      column_type: MEASURE
+      aggregation: SUM
+    db_column_properties:
+      data_type: INT64
+  - name: SCRAP_UNITS
+    db_column_name: SCRAP_UNITS
+    properties:
+      column_type: MEASURE
+      aggregation: SUM
+    db_column_properties:
+      data_type: INT64
+  - name: CYCLE_TIME_SECONDS
+    db_column_name: CYCLE_TIME_SECONDS
+    properties:
+      column_type: MEASURE
+      aggregation: AVERAGE
+    db_column_properties:
+      data_type: DOUBLE
+  - name: TARGET_UNITS
+    db_column_name: TARGET_UNITS
+    properties:
+      column_type: MEASURE
+      aggregation: SUM
+    db_column_properties:
+      data_type: INT64
+  - name: YIELD_PCT
+    db_column_name: YIELD_PCT
+    properties:
+      column_type: MEASURE
+      aggregation: AVERAGE
+    db_column_properties:
+      data_type: DOUBLE
+  - name: ENERGY_CONSUMED_KWH
+    db_column_name: ENERGY_CONSUMED_KWH
+    properties:
+      column_type: MEASURE
+      aggregation: SUM
+    db_column_properties:
+      data_type: DOUBLE
+  - name: RAW_MATERIAL_KG
+    db_column_name: RAW_MATERIAL_KG
+    properties:
+      column_type: MEASURE
+      aggregation: SUM
+    db_column_properties:
+      data_type: DOUBLE

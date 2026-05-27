@@ -1,0 +1,243 @@
+guid: 73fe5b54-23fe-4d38-84bb-63dfaf2181a3
+model:
+  name: IoT Manufacturing Analytics
+  description: IoT manufacturing operations - telemetry, production, downtime, and maintenance
+  model_tables:
+  - name: DIM_PLANTS_IOT_MFG
+    fqn: 68674912-b13e-4380-ad73-fa69937b8082
+  - name: DIM_MACHINES_IOT_MFG
+    fqn: 34fabc06-26d7-491a-8cb4-30c5137d0c27
+    joins:
+    - with: DIM_PLANTS_IOT_MFG
+      on: "[DIM_MACHINES_IOT_MFG::PLANT_ID] = [DIM_PLANTS_IOT_MFG::PLANT_ID]"
+      type: INNER
+      cardinality: MANY_TO_ONE
+  - name: DIM_SENSORS_IOT_MFG
+    fqn: b534cffb-76d1-4d1c-8c6c-38aa3b37abd2
+    joins:
+    - with: DIM_MACHINES_IOT_MFG
+      on: "[DIM_SENSORS_IOT_MFG::MACHINE_ID] = [DIM_MACHINES_IOT_MFG::MACHINE_ID]"
+      type: INNER
+      cardinality: MANY_TO_ONE
+  - name: DIM_SHIFTS_IOT_MFG
+    fqn: 79ee29e9-5592-42e1-bf42-1c252f5a4765
+  - name: DIM_ERROR_CODES_IOT_MFG
+    fqn: 4fe33ca1-8242-4951-bac6-44b384981249
+  - name: FACT_SENSOR_READINGS_IOT_MFG
+    fqn: 42181c8d-7333-40bf-915d-05c977bbe71e
+    joins:
+    - with: DIM_MACHINES_IOT_MFG
+      on: "[FACT_SENSOR_READINGS_IOT_MFG::MACHINE_ID] = [DIM_MACHINES_IOT_MFG::MACHINE_ID]"
+      type: INNER
+      cardinality: MANY_TO_ONE
+    - with: DIM_SHIFTS_IOT_MFG
+      on: "[FACT_SENSOR_READINGS_IOT_MFG::SHIFT_ID] = [DIM_SHIFTS_IOT_MFG::SHIFT_ID]"
+      type: INNER
+      cardinality: MANY_TO_ONE
+  - name: FACT_MACHINE_DOWNTIME_IOT_MFG
+    fqn: 7730a69b-0c15-4234-8fd7-17ef29466534
+    joins:
+    - with: DIM_MACHINES_IOT_MFG
+      on: "[FACT_MACHINE_DOWNTIME_IOT_MFG::MACHINE_ID] = [DIM_MACHINES_IOT_MFG::MACHINE_ID]"
+      type: INNER
+      cardinality: MANY_TO_ONE
+    - with: DIM_ERROR_CODES_IOT_MFG
+      on: "[FACT_MACHINE_DOWNTIME_IOT_MFG::ERROR_CODE] = [DIM_ERROR_CODES_IOT_MFG::ERROR_CODE]"
+      type: INNER
+      cardinality: MANY_TO_ONE
+  - name: FACT_PRODUCTION_OUTPUT_IOT_MFG
+    fqn: 2cec6d00-45c4-4286-9108-1e209bbe4771
+    joins:
+    - with: DIM_MACHINES_IOT_MFG
+      on: "[FACT_PRODUCTION_OUTPUT_IOT_MFG::MACHINE_ID] = [DIM_MACHINES_IOT_MFG::MACHINE_ID]"
+      type: INNER
+      cardinality: MANY_TO_ONE
+    - with: DIM_SHIFTS_IOT_MFG
+      on: "[FACT_PRODUCTION_OUTPUT_IOT_MFG::SHIFT_ID] = [DIM_SHIFTS_IOT_MFG::SHIFT_ID]"
+      type: INNER
+      cardinality: MANY_TO_ONE
+  - name: FACT_MAINTENANCE_ORDERS_IOT_MFG
+    fqn: 9d77555e-619c-4c91-bcd8-df16565b21a5
+    joins:
+    - with: DIM_MACHINES_IOT_MFG
+      on: "[FACT_MAINTENANCE_ORDERS_IOT_MFG::MACHINE_ID] = [DIM_MACHINES_IOT_MFG::MACHINE_ID]"
+      type: INNER
+      cardinality: MANY_TO_ONE
+  columns:
+  - column_id: FACT_SENSOR_READINGS_IOT_MFG::READING_TIMESTAMP
+    name: Reading Timestamp
+    properties:
+      column_type: ATTRIBUTE
+  - column_id: FACT_SENSOR_READINGS_IOT_MFG::SENSOR_VALUE
+    name: Sensor Value
+    properties:
+      column_type: MEASURE
+  - column_id: FACT_SENSOR_READINGS_IOT_MFG::IS_ANOMALY
+    name: Is Anomaly
+    properties:
+      column_type: ATTRIBUTE
+  - column_id: FACT_SENSOR_READINGS_IOT_MFG::QUALITY_FLAG
+    name: Quality Flag
+    properties:
+      column_type: ATTRIBUTE
+  - column_id: FACT_MACHINE_DOWNTIME_IOT_MFG::START_TIMESTAMP
+    name: Downtime Start
+    properties:
+      column_type: ATTRIBUTE
+  - column_id: FACT_MACHINE_DOWNTIME_IOT_MFG::DURATION_MINUTES
+    name: Downtime Minutes
+    properties:
+      column_type: MEASURE
+  - column_id: FACT_MACHINE_DOWNTIME_IOT_MFG::COST_IMPACT_USD
+    name: Downtime Cost USD
+    properties:
+      column_type: MEASURE
+  - column_id: FACT_MACHINE_DOWNTIME_IOT_MFG::DOWNTIME_TYPE
+    name: Downtime Type
+    properties:
+      column_type: ATTRIBUTE
+  - column_id: FACT_MACHINE_DOWNTIME_IOT_MFG::ROOT_CAUSE
+    name: Root Cause
+    properties:
+      column_type: ATTRIBUTE
+  - column_id: FACT_MACHINE_DOWNTIME_IOT_MFG::PRODUCTION_IMPACT_UNITS
+    name: Production Impact Units
+    properties:
+      column_type: MEASURE
+  - column_id: FACT_PRODUCTION_OUTPUT_IOT_MFG::PRODUCTION_DATE
+    name: Production Date
+    properties:
+      column_type: ATTRIBUTE
+  - column_id: FACT_PRODUCTION_OUTPUT_IOT_MFG::UNITS_PRODUCED
+    name: Units Produced
+    properties:
+      column_type: MEASURE
+  - column_id: FACT_PRODUCTION_OUTPUT_IOT_MFG::UNITS_DEFECTIVE
+    name: Units Defective
+    properties:
+      column_type: MEASURE
+  - column_id: FACT_PRODUCTION_OUTPUT_IOT_MFG::YIELD_PCT
+    name: Yield Pct
+    properties:
+      column_type: MEASURE
+  - column_id: FACT_PRODUCTION_OUTPUT_IOT_MFG::ENERGY_CONSUMED_KWH
+    name: Energy Consumed kWh
+    properties:
+      column_type: MEASURE
+  - column_id: FACT_MAINTENANCE_ORDERS_IOT_MFG::ORDER_DATE
+    name: Maintenance Order Date
+    properties:
+      column_type: ATTRIBUTE
+  - column_id: FACT_MAINTENANCE_ORDERS_IOT_MFG::MAINTENANCE_TYPE
+    name: Maintenance Type
+    properties:
+      column_type: ATTRIBUTE
+  - column_id: FACT_MAINTENANCE_ORDERS_IOT_MFG::TOTAL_COST_USD
+    name: Maintenance Cost USD
+    properties:
+      column_type: MEASURE
+  - column_id: FACT_MAINTENANCE_ORDERS_IOT_MFG::LABOR_HOURS
+    name: Labor Hours
+    properties:
+      column_type: MEASURE
+  - column_id: FACT_MAINTENANCE_ORDERS_IOT_MFG::DAYS_TO_COMPLETE
+    name: Days to Complete
+    properties:
+      column_type: MEASURE
+  - column_id: FACT_MAINTENANCE_ORDERS_IOT_MFG::WAS_PREDICTED
+    name: Was Predicted
+    properties:
+      column_type: ATTRIBUTE
+  - column_id: FACT_MAINTENANCE_ORDERS_IOT_MFG::STATUS
+    name: Maintenance Status
+    properties:
+      column_type: ATTRIBUTE
+  - column_id: DIM_PLANTS_IOT_MFG::PLANT_NAME
+    name: Plant Name
+    properties:
+      column_type: ATTRIBUTE
+  - column_id: DIM_PLANTS_IOT_MFG::REGION
+    name: Region
+    properties:
+      column_type: ATTRIBUTE
+  - column_id: DIM_PLANTS_IOT_MFG::COUNTRY
+    name: Country
+    properties:
+      column_type: ATTRIBUTE
+  - column_id: DIM_PLANTS_IOT_MFG::PLANT_TYPE
+    name: Plant Type
+    properties:
+      column_type: ATTRIBUTE
+  - column_id: DIM_PLANTS_IOT_MFG::TIER
+    name: Plant Tier
+    properties:
+      column_type: ATTRIBUTE
+  - column_id: DIM_MACHINES_IOT_MFG::MACHINE_NAME
+    name: Machine Name
+    properties:
+      column_type: ATTRIBUTE
+  - column_id: DIM_MACHINES_IOT_MFG::MACHINE_TYPE
+    name: Machine Type
+    properties:
+      column_type: ATTRIBUTE
+  - column_id: DIM_MACHINES_IOT_MFG::MANUFACTURER
+    name: Machine Manufacturer
+    properties:
+      column_type: ATTRIBUTE
+  - column_id: DIM_MACHINES_IOT_MFG::PRODUCTION_LINE
+    name: Production Line
+    properties:
+      column_type: ATTRIBUTE
+  - column_id: DIM_MACHINES_IOT_MFG::CRITICALITY_SCORE
+    name: Criticality Score
+    properties:
+      column_type: MEASURE
+  - column_id: DIM_MACHINES_IOT_MFG::STATUS
+    name: Machine Status
+    properties:
+      column_type: ATTRIBUTE
+  - column_id: DIM_SENSORS_IOT_MFG::SENSOR_TYPE
+    name: Sensor Type
+    properties:
+      column_type: ATTRIBUTE
+  - column_id: DIM_SHIFTS_IOT_MFG::SHIFT_NAME
+    name: Shift Name
+    properties:
+      column_type: ATTRIBUTE
+  - column_id: DIM_ERROR_CODES_IOT_MFG::ERROR_CATEGORY
+    name: Error Category
+    properties:
+      column_type: ATTRIBUTE
+  - column_id: DIM_ERROR_CODES_IOT_MFG::SEVERITY_LEVEL
+    name: Error Severity
+    properties:
+      column_type: ATTRIBUTE
+  formulas:
+  - id: defect_rate
+    name: Defect Rate Pct
+    expr: "( sum ( [FACT_PRODUCTION_OUTPUT_IOT_MFG::UNITS_DEFECTIVE] ) / sum ( [FACT_PRODUCTION_OUTPUT_IOT_MFG::UNITS_PRODUCED] ) ) * 100"
+    properties:
+      column_type: MEASURE
+  - id: predictive_maint_pct
+    name: Predictive Maintenance Pct
+    expr: "( sum ( if ( [FACT_MAINTENANCE_ORDERS_IOT_MFG::WAS_PREDICTED] = true ) then 1 else 0 ) / count ( [FACT_MAINTENANCE_ORDERS_IOT_MFG::ORDER_ID] ) ) * 100"
+    properties:
+      column_type: MEASURE
+  - id: oee_pct
+    name: OEE Pct
+    expr: "( ( sum ( [FACT_PRODUCTION_OUTPUT_IOT_MFG::UNITS_PRODUCED] ) / sum ( [FACT_PRODUCTION_OUTPUT_IOT_MFG::TARGET_UNITS] ) ) * ( ( sum ( [FACT_PRODUCTION_OUTPUT_IOT_MFG::UNITS_PRODUCED] ) - sum ( [FACT_PRODUCTION_OUTPUT_IOT_MFG::UNITS_DEFECTIVE] ) - sum ( [FACT_PRODUCTION_OUTPUT_IOT_MFG::SCRAP_UNITS] ) ) / sum ( [FACT_PRODUCTION_OUTPUT_IOT_MFG::UNITS_PRODUCED] ) ) ) * 100"
+    properties:
+      column_type: MEASURE
+  - id: mtbf_hours
+    name: MTBF Hours
+    expr: "( count ( [FACT_PRODUCTION_OUTPUT_IOT_MFG::PRODUCTION_ID] ) * 8 ) / count ( [FACT_MACHINE_DOWNTIME_IOT_MFG::DOWNTIME_ID] )"
+    properties:
+      column_type: MEASURE
+  - id: mttr_minutes
+    name: MTTR Minutes
+    expr: "sum ( [FACT_MACHINE_DOWNTIME_IOT_MFG::DURATION_MINUTES] ) / count ( [FACT_MACHINE_DOWNTIME_IOT_MFG::DOWNTIME_ID] )"
+    properties:
+      column_type: MEASURE
+  properties:
+    spotter_config:
+      is_spotter_enabled: true

@@ -1,0 +1,79 @@
+# -----------------------------------------------------------------------
+# model-tml-template.yaml
+# Generic ThoughtSpot Model TML template
+# Replace {placeholders} with your values
+# GUIDs come from the Table import step (TS_IMPORT_TML response)
+# -----------------------------------------------------------------------
+
+guid: null
+model:
+  name: "{MODEL_DISPLAY_NAME}"
+  description: "{Model description for users}"
+  model_tables:
+  # Dimension tables (no joins on root dims)
+  - name: "{DIM_TABLE_1_NAME}"
+    fqn: "{DIM_TABLE_1_GUID}"
+
+  # Dimension tables with parent joins
+  - name: "{DIM_TABLE_2_NAME}"
+    fqn: "{DIM_TABLE_2_GUID}"
+    joins:
+    - with: "{DIM_TABLE_1_NAME}"
+      on: "[{DIM_TABLE_2_NAME}::{FK_COL}] = [{DIM_TABLE_1_NAME}::{PK_COL}]"
+      type: INNER          # INNER or LEFT_OUTER
+      cardinality: MANY_TO_ONE
+
+  # Fact tables with joins to dimensions
+  - name: "{FACT_TABLE_NAME}"
+    fqn: "{FACT_TABLE_GUID}"
+    joins:
+    - with: "{DIM_TABLE_2_NAME}"
+      on: "[{FACT_TABLE_NAME}::{FK_COL}] = [{DIM_TABLE_2_NAME}::{PK_COL}]"
+      type: INNER
+      cardinality: MANY_TO_ONE
+
+  # Columns to expose in the model
+  columns:
+  # Dimension columns (ATTRIBUTE)
+  - column_id: "{DIM_TABLE_1_NAME}::{COLUMN_NAME}"
+    name: "{User-Friendly Display Name}"
+    properties:
+      column_type: ATTRIBUTE
+
+  # Measure columns (MEASURE)
+  - column_id: "{FACT_TABLE_NAME}::{MEASURE_COL}"
+    name: "{User-Friendly Display Name}"
+    properties:
+      column_type: MEASURE
+
+  # IMPORTANT: Disambiguate columns with same name across tables
+  - column_id: "{TABLE_A}::STATUS"
+    name: "{Table A} Status"       # Unique name
+    properties:
+      column_type: ATTRIBUTE
+  - column_id: "{TABLE_B}::STATUS"
+    name: "{Table B} Status"       # Different unique name
+    properties:
+      column_type: ATTRIBUTE
+
+  # Calculated formulas
+  formulas:
+  - id: "{formula_id}"              # lowercase, no spaces
+    name: "{Display Name}"
+    expr: "{ThoughtSpot formula syntax}"
+    properties:
+      column_type: MEASURE
+
+# -----------------------------------------------------------------------
+# ThoughtSpot Formula Syntax Reference:
+#
+#   Column reference: [TABLE_NAME::COLUMN_NAME]
+#   Aggregations:     sum(), count(), average(), min(), max()
+#   Conditional:      if ( [TABLE::COL] = value ) then X else Y
+#   Arithmetic:       +, -, *, /
+#   Null-safe:        Use denominator checks to avoid div/0
+#
+# Example formulas:
+#   Defect Rate:    "( sum ( [FACT::DEFECTS] ) / sum ( [FACT::PRODUCED] ) ) * 100"
+#   Conditional:    "sum ( if ( [FACT::FLAG] = true ) then 1 else 0 )"
+# -----------------------------------------------------------------------
